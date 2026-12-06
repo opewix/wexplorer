@@ -283,12 +283,13 @@ enum Menus {
             item(tr(.moveHere), #selector(W.pasteMove(_:))),
             item(tr(.copyPath), #selector(W.copyPath(_:))),
             .separator(),
+        // «Создать» — под командами Git, как в Проводнике с TortoiseGit.
+        ] + (git.isEmpty ? [] : git + [.separator()]) + [
             submenu(tr(.create), [
                 item(tr(.createFolder), #selector(W.newFolder(_:))),
                 .separator(),
                 item(tr(.createTextDocument), #selector(W.newTextFile(_:))),
             ]),
-        ] + (git.isEmpty ? [] : [.separator()] + git) + [
             .separator(),
             item(tr(.openInTerminal), #selector(W.openInTerminal(_:))),
             item(tr(.properties), #selector(W.showProperties(_:))),
